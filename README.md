@@ -1,134 +1,153 @@
-# Machine Learning Comparison Project
+# Online Store - Full Stack E-Commerce Application
 
-A simple comparison of two classification algorithms for breast cancer prediction.
+A professional, fully-featured e-commerce platform built with .NET 8 Web API and Next.js 14. This application includes all the essential features of a modern online store including user authentication, product management, shopping cart, checkout, order management, and reviews.
 
-## Project Overview
+## 🚀 Features
 
-This project compares **Logistic Regression** and **Random Forest** algorithms for classifying breast tumors as malignant or benign using the Breast Cancer Wisconsin dataset.
+### Frontend (Next.js 14)
+- **Modern UI**: Built with Tailwind CSS and shadcn/ui components
+- **Responsive Design**: Fully optimized for mobile, tablet, and desktop
+- **Smooth Animations**: Framer Motion for fluid user experience
+- **Product Catalog**: Browse, search, filter, and sort products
+- **Product Details**: Detailed product pages with image galleries and reviews
+- **Shopping Cart**: Full cart management with quantity updates
+- **Checkout Process**: Complete checkout flow with address management
+- **User Authentication**: Register, login, and profile management
+- **Order History**: View past orders and track status
+- **Product Reviews**: Rate and review purchased products
+- **Admin Dashboard**: Manage products, orders, and categories (admin only)
 
-## Dataset
+### Backend (.NET 8 Web API)
+- **RESTful API**: Clean, well-structured API endpoints
+- **JWT Authentication**: Secure token-based authentication
+- **Entity Framework Core**: Database ORM with migrations support
+- **Role-Based Authorization**: Customer and Admin roles
+- **Comprehensive Models**: User, Product, Category, Cart, Order, Review, Address
+- **Business Logic**: Complete service layer for all operations
+- **CORS Support**: Configured for frontend integration
+- **Swagger Documentation**: Interactive API documentation
+- **Database Seeding**: Pre-populated with sample data
 
-- **Source**: Breast Cancer Wisconsin (Diagnostic) dataset from scikit-learn
-- **Samples**: 569 total (455 training, 114 testing)
-- **Features**: 30 numerical features describing cell nuclei characteristics
-- **Classes**: Malignant (0) and Benign (1)
+## 📋 Prerequisites
 
-## Project Structure
+### Backend
+- .NET 8.0 SDK or later (or create files manually as shown in the code)
+- SQL Server, PostgreSQL, or use In-Memory Database (for development)
+
+### Frontend
+- Node.js 18.x or later
+- npm or yarn
+
+## 🛠️ Installation & Setup
+
+### Backend Setup
+
+1. **Navigate to the backend directory**:
+   ```bash
+   cd backend/OnlineStore.API
+   ```
+
+2. **Configure the database** (Optional):
+   By default, the application uses an In-Memory database for easy setup. To use SQL Server or PostgreSQL, edit `Program.cs` and uncomment the respective configuration.
+
+3. **Run with .NET SDK** (if installed):
+   ```bash
+   dotnet restore
+   dotnet run
+   ```
+
+   The API will start at `http://localhost:5000`
+
+4. **Access Swagger Documentation**:
+   Open `http://localhost:5000/swagger` in your browser
+
+### Frontend Setup
+
+1. **Navigate to the frontend directory**:
+   ```bash
+   cd frontend
+   ```
+
+2. **Install dependencies**:
+   ```bash
+   npm install
+   ```
+
+3. **Configure environment variables**:
+   Create a `.env.local` file:
+   ```bash
+   cp .env.example .env.local
+   ```
+
+   Edit `.env.local`:
+   ```
+   NEXT_PUBLIC_API_URL=http://localhost:5000/api
+   ```
+
+4. **Run the development server**:
+   ```bash
+   npm run dev
+   ```
+
+   The application will start at `http://localhost:3000`
+
+## 🔐 Demo Credentials
+
+**Admin Account**:
+- Email: `admin@store.com`
+- Password: `Admin@123`
+
+## 📁 Project Structure
 
 ```
 ai_project/
-├── data/                           # Data files
-│   ├── train_data.csv             # Training data
-│   └── test_data.csv              # Testing data
-├── results/                        # Model results
-│   ├── logistic_regression_results.csv
-│   └── random_forest_results.csv
-├── data_preparation.py             # Data loading and preprocessing
-├── model_logistic_regression.py    # Logistic Regression model
-├── model_random_forest.py          # Random Forest model
-├── generate_paper.py               # Generate project paper
-├── requirements.txt                # Python dependencies
-├── ML_Comparison_Project_Paper.docx # Final project paper
-└── README.md                       # This file
+├── backend/OnlineStore.API/     # .NET Web API
+│   ├── Controllers/             # API endpoints
+│   ├── Models/                  # Database entities
+│   ├── DTOs/                    # Data transfer objects
+│   ├── Services/                # Business logic
+│   ├── Data/                    # DbContext
+│   ├── Helpers/                 # JWT helper
+│   └── Program.cs               # Entry point
+└── frontend/                    # Next.js application
+    ├── app/                     # Pages (App Router)
+    ├── components/              # React components
+    ├── lib/                     # Utilities & API client
+    ├── types/                   # TypeScript types
+    └── hooks/                   # Custom hooks
 ```
 
-## How to Run
+## 🔌 Key API Endpoints
 
-### 1. Install Dependencies
+- **Auth**: `/api/auth/register`, `/api/auth/login`, `/api/auth/profile`
+- **Products**: `/api/products` (GET, POST, PUT, DELETE)
+- **Categories**: `/api/categories`
+- **Cart**: `/api/cart`, `/api/cart/items`
+- **Orders**: `/api/orders`
+- **Reviews**: `/api/reviews`
+- **Addresses**: `/api/addresses`
 
-```bash
-pip install -r requirements.txt
-```
+## 🎨 Technologies
 
-### 2. Prepare the Data
+### Backend
+- ASP.NET Core 8.0, Entity Framework Core, JWT Bearer, BCrypt.Net, Swagger
 
-```bash
-python3 data_preparation.py
-```
+### Frontend
+- Next.js 14, TypeScript, Tailwind CSS, shadcn/ui, Framer Motion, Zustand, Axios
 
-This will:
-- Load the Breast Cancer Wisconsin dataset
-- Split into training (80%) and testing (20%) sets
-- Standardize features
-- Save to CSV files in the `data/` directory
+## 🚀 Deployment
 
-### 3. Run Logistic Regression Model
+### Backend
+1. Update `appsettings.json` with production settings
+2. Configure database connection
+3. Set strong JWT key
+4. Publish: `dotnet publish -c Release`
 
-```bash
-python3 model_logistic_regression.py
-```
+### Frontend
+1. Update environment variables
+2. Build: `npm run build`
+3. Deploy to Vercel, Netlify, etc.
 
-This will:
-- Load the preprocessed data
-- Train a Logistic Regression classifier
-- Evaluate performance
-- Save results to `results/logistic_regression_results.csv`
+---
 
-### 4. Run Random Forest Model
-
-```bash
-python3 model_random_forest.py
-```
-
-This will:
-- Load the preprocessed data
-- Train a Random Forest classifier (100 trees)
-- Evaluate performance
-- Save results to `results/random_forest_results.csv`
-
-### 5. Generate Project Paper (Optional)
-
-```bash
-python3 generate_paper.py
-```
-
-This creates a comprehensive project paper in DOCX format.
-
-## Results Summary
-
-| Metric | Logistic Regression | Random Forest |
-|--------|-------------------|---------------|
-| Accuracy | 98.25% | 95.61% |
-| Precision | 98.61% | 95.89% |
-| Recall | 98.61% | 97.22% |
-| F1-Score | 98.61% | 96.55% |
-| Training Time | 0.0086s | 0.1903s |
-
-## Key Findings
-
-- **Logistic Regression** achieved slightly higher accuracy (98.25% vs 95.61%)
-- **Logistic Regression** trained much faster (22x faster)
-- Both models showed excellent performance with very few misclassifications
-- The dataset appears to be largely linearly separable, favoring Logistic Regression
-
-## Algorithms Explained
-
-### Logistic Regression
-- A simple linear classification algorithm
-- Fast training and prediction
-- Highly interpretable
-- Works well when classes are linearly separable
-
-### Random Forest
-- An ensemble of 100 decision trees
-- Can capture non-linear relationships
-- Provides feature importance
-- More robust but slower to train
-
-## Requirements
-
-- Python 3.7+
-- pandas
-- numpy
-- scikit-learn
-- python-docx (for generating the paper)
-
-## Author Notes
-
-This is a beginner-level university project designed to demonstrate:
-- Basic machine learning workflow
-- Model comparison methodology
-- Performance evaluation metrics
-- Scientific reporting in DOCX format
-
-The code is intentionally kept simple and well-commented for educational purposes.
+**Built with ❤️ using .NET and Next.js**
